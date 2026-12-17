@@ -1962,6 +1962,29 @@ header{
 .d-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0;display:inline-block;}
 .d-qbtn{display:flex;align-items:center;gap:10px;border-radius:12px;padding:13px 14px;cursor:pointer;font-family:inherit;font-size:13px;font-weight:600;width:100%;}
 
+/* Dashboard — zakelijke klanten */
+.dzk-tools{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.dzk-search{flex:1;min-width:180px;background:var(--surface);border:1px solid var(--border2);border-radius:10px;padding:10px 12px;font-family:inherit;font-size:14px;color:var(--text);outline:none;box-sizing:border-box}
+.dzk-sort{background:var(--surface);border:1px solid var(--border2);border-radius:10px;padding:10px;font-family:inherit;font-size:13px;font-weight:600;color:var(--text);outline:none}
+.dzk-totals{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:12px}
+.dzk-note{font-size:12px;line-height:1.6;color:var(--text3);margin:0 0 14px}
+.dzk-card{margin-bottom:12px}
+.dzk-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:12px}
+.dzk-name{font-size:17px;font-weight:800;letter-spacing:-0.01em;display:flex;align-items:center;gap:8px}
+.dzk-sub{font-size:12px;color:var(--text3);margin-top:3px;line-height:1.5}
+.dzk-edit{background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:6px 12px;cursor:pointer;font-family:inherit;font-size:12px;font-weight:600;color:var(--text);flex-shrink:0}
+.dzk-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+@media(min-width:720px){.dzk-grid{grid-template-columns:repeat(4,1fr)}}
+.dzk-stat{background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:10px 12px}
+.dzk-stat-lbl{font-size:10px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:var(--text3);margin-bottom:5px}
+.dzk-stat-val{font-size:19px;font-weight:800;letter-spacing:-0.02em}
+.dzk-stat-sub{font-size:11px;color:var(--text3);margin-top:3px;line-height:1.45}
+.dzk-sched{border-top:1px solid var(--border);padding-top:10px}
+.dzk-sched-row{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:13px;padding:5px 0}
+.dzk-sched-row b{font-weight:700}
+.dzk-sched-row span{color:var(--text2)}
+.dzk-empty{text-align:center;color:var(--text3);padding:36px 16px;font-size:14px;line-height:1.6}
+
 /* ── Maand inkomsten grafiek ── */
 .dm-chart{display:flex;gap:3px;height:96px;}
 .dm-bar-col{flex:1;display:flex;flex-direction:column;align-items:center;cursor:pointer;transition:opacity 0.12s;}
@@ -4746,7 +4769,7 @@ html.pg-boot-leaving #pg-boot{animation:pg-boot-out .28s ease-out both}
           <span class="pg-module-top">
             <svg class="pg-module-art" viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="17" y="15" width="19" height="27" rx="5"/><rect x="44" y="15" width="19" height="17" rx="5"/><rect x="17" y="50" width="19" height="15" rx="5"/><rect x="44" y="40" width="19" height="25" rx="5"/></svg>
           </span>
-          <span class="mc-text"><span class="mc-name">Dashboard</span><span class="mc-desc">Je bedrijf in één overzicht</span></span>
+          <span class="mc-text"><span class="mc-name">Dashboard</span><span class="mc-desc">Zakelijke klanten, offerte en kilometers</span></span>
         </button>
         <button class="pg-notes" onclick="openModule('notes')">
           <span class="pg-note-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9ZM14 3v6h6M8 13h8m-8 4h5"/></svg></span>
@@ -5136,7 +5159,7 @@ html.pg-boot-leaving #pg-boot{animation:pg-boot-out .28s ease-out both}
   </div>
 
   <div id="app-extra">
-<div class="pg-section-intro"><div class="pg-section-eyebrow">DASHBOARD</div><h1>Je bedrijf in beeld.</h1><p>Overzicht, planning en team.</p></div>
+<div class="pg-section-intro"><div class="pg-section-eyebrow">DASHBOARD</div><h1>Zakelijke klanten.</h1><p>Offerte, uren, dag en kilometers per klant.</p></div>
     <div id="extra-list"></div>
   </div>
 
@@ -10960,20 +10983,92 @@ function _dBadge(text,color='#6366F1'){return `<span class="d-badge" style="back
 function _dCard(content,style=''){return `<div class="d-card" style="${style}">${content}</div>`;}
 function _dST(text){return `<div class="d-st">${text}</div>`;}
 
+// ── Dashboard: zakelijke klanten ──
+let _dDashSort='offerte';
+function _dFreqPerMonth(f){return {weekly:4.33,biweekly:2.17,monthly:1,quarterly:1/3,halfyearly:1/6}[f]||1;}
+function _dCustMultiplier(c){return c.id===4?27:c.id===3?4:1;}
+function _dCustMonthlyHours(c){const m=_dCustMultiplier(c);return (c.schedule||[]).reduce((t,s)=>t+(Number(s.hours)||0)*_dFreqPerMonth(s.frequency)*m,0);}
+function _dCustVisitsPerMonth(c){const m=_dCustMultiplier(c);return (c.schedule||[]).reduce((t,s)=>t+_dFreqPerMonth(s.frequency)*m,0);}
+function _dCustKm(c){
+  const perVisit=Number(c.kmPerVisit)||0, rate=Number(c.kmRate)||0, fixed=Number(c.kmMonthly)||0;
+  const visits=_dCustVisitsPerMonth(c), monthlyKm=perVisit*visits;
+  if(fixed>0)return {known:true,fixed:true,perVisit,rate,visits,monthlyKm,monthlyCost:fixed};
+  if(perVisit>0&&rate>0)return {known:true,fixed:false,perVisit,rate,visits,monthlyKm,monthlyCost:monthlyKm*rate};
+  return {known:false,fixed:false,perVisit,rate,visits,monthlyKm:0,monthlyCost:0};
+}
+function _dFmtEuro(v,dec=0){return '€'+Number(v||0).toLocaleString('nl-NL',{minimumFractionDigits:dec,maximumFractionDigits:dec});}
+function _dFmtNum(v,dec=1){return Number(v||0).toLocaleString('nl-NL',{minimumFractionDigits:0,maximumFractionDigits:dec});}
+window.dDashSearch=function(q){
+  q=(q||'').trim().toLowerCase();let shown=0;
+  document.querySelectorAll('.dzk-card').forEach(el=>{const hit=!q||(el.dataset.zoek||'').includes(q);el.style.display=hit?'':'none';if(hit)shown++;});
+  const leeg=document.getElementById('dzk-geen-resultaat');if(leeg)leeg.style.display=shown?'none':'';
+};
+window.dDashSort=function(v){_dDashSort=v;_dRenderAll();};
+
 function _dRenderDashboard(){
-  const totalRev=_DC.reduce((s,c)=>s+_dCalcRev(c),0);
-  const totalHrs=_DC.reduce((s,c)=>s+_dCalcHrs(c),0);
-  const sorted=[..._DC].sort((a,b)=>_dCalcRev(b)-_dCalcRev(a));
-  const kpis=[
-    {label:"Verwachte maandomzet",val:`€${totalRev.toLocaleString('nl')}`,color:"#6EE7B7"},
-    {label:"Geplande uren/maand",val:`${totalHrs}u`,color:"#93C5FD"},
-    {label:"Klanten",val:_DC.length,color:"#FCA5A5"},
-    {label:"Team",val:_DE.length-1,color:"#FDE68A"},
-  ];
-  const kpiHtml=kpis.map(k=>`<div class="d-card d-kpi"><div class="d-kpi-orb" style="background:${k.color}18"></div><div class="d-kpi-val">${k.val}</div><div class="d-kpi-lbl">${k.label}</div></div>`).join('');
-  const revHtml=sorted.map(c=>{const rev=_dCalcRev(c);const pct=Math.round(rev/totalRev*100);return `<div class="d-rev-row"><div class="d-rev-top"><div class="d-rev-name"><span class="d-dot" style="background:${c.color}"></span>${c.name}</div><span style="font-size:13px;font-weight:700;color:${c.color}">€${rev.toLocaleString('nl')}</span></div><div class="d-bar-wrap"><div class="d-bar-fill" style="width:${pct}%;background:${c.color}"></div></div></div>`;}).join('');
-  const qnav=[{label:"Klanten",page:"customers",color:"#93C5FD"},{label:"Planning",page:"planning",color:"#6EE7B7"},{label:"Onderhoud",page:"maintenance",color:"#FDE68A"},{label:"Analyse",page:"analytics",color:"#C4B5FD"}].map(a=>`<button class="d-qbtn" style="background:${a.color}15;border:1px solid ${a.color}30;color:var(--text)" onclick="dNav('${a.page}')">${a.label}</button>`).join('');
-  return `<div class="d-hdr"><div><div class="d-hdr-sub">Bedrijfsoverzicht</div><h1 class="d-hdr-title">Dashboard</h1></div><div class="d-avatar">S</div></div><div class="d-grid-2" style="margin-bottom:14px">${kpiHtml}</div>${_dCard(`${_dST('Omzet per klant')}<div>${revHtml}</div>`,'margin-bottom:14px')}<div class="d-grid-2">${qnav}</div>`;
+  const rows=_DC.map(c=>{
+    const offerte=_dCalcRev(c), uren=_dCustMonthlyHours(c), km=_dCustKm(c);
+    return {c,offerte,uren,km,uurloon:uren>0?offerte/uren:null};
+  });
+  const totOfferte=rows.reduce((t,r)=>t+r.offerte,0);
+  const totUren=rows.reduce((t,r)=>t+r.uren,0);
+  const totKm=rows.reduce((t,r)=>t+r.km.monthlyCost,0);
+  const kmIngevuld=rows.filter(r=>r.km.known).length;
+  const gemUurloon=totUren>0?totOfferte/totUren:null;
+  const dagIndex=r=>{const idx=(r.c.schedule||[]).map(s=>_DDAYS.indexOf(s.day)).filter(i=>i>=0);return idx.length?Math.min(...idx):99;};
+  const sorted=[...rows].sort((a,b)=>{
+    if(_dDashSort==='naam')return a.c.name.localeCompare(b.c.name,'nl');
+    if(_dDashSort==='uurloon')return (b.uurloon||0)-(a.uurloon||0);
+    if(_dDashSort==='dag')return dagIndex(a)-dagIndex(b)||a.c.name.localeCompare(b.c.name,'nl');
+    return b.offerte-a.offerte;
+  });
+  const totals=[
+    {lbl:'Offerte totaal / maand',val:_dFmtEuro(totOfferte),sub:rows.length+' zakelijke klanten'},
+    {lbl:'Uren / maand',val:_dFmtNum(totUren)+' u',sub:'alle klussen samen'},
+    {lbl:'Gem. omgerekend uurloon',val:gemUurloon?_dFmtEuro(gemUurloon,2):'—',sub:'offerte ÷ uren'},
+    {lbl:'Kilometers / maand',val:kmIngevuld?_dFmtEuro(totKm):'—',sub:kmIngevuld+' van '+rows.length+' klanten ingevuld'},
+  ].map(t=>`<div class="d-card"><div class="d-kpi-lbl2">${t.lbl}</div><div style="font-size:21px;font-weight:800;letter-spacing:-0.02em">${t.val}</div><div class="d-kpi-sub">${t.sub}</div></div>`).join('');
+  const sortOpts=[['offerte','Offerte: hoog → laag'],['naam','Naam A–Z'],['uurloon','Uurloon: hoog → laag'],['dag','Dag: ma → zo']]
+    .map(([v,l])=>`<option value="${v}" ${_dDashSort===v?'selected':''}>${l}</option>`).join('');
+  const cards=sorted.map(({c,offerte,uren,km,uurloon})=>{
+    const vast=!!c.monthlyRevenue;
+    const tarief=Number(c.rate)||35;
+    const uurloonSub=uurloon===null?'uren ontbreken':(Math.abs(uurloon-tarief)>0.5?'ingesteld tarief '+_dFmtEuro(tarief,2)+'/uur':'gelijk aan ingesteld tarief');
+    const kmVal=km.known?_dFmtEuro(km.monthlyCost):'—';
+    const kmSub=km.known
+      ?(km.fixed?'vast km-bedrag per maand':_dFmtNum(km.perVisit)+' km × '+_dFmtEuro(km.rate,2)+' × '+_dFmtNum(km.visits)+' beurten')
+      :'nog niet ingevuld, vul aan via Bewerk';
+    const totaalInclKm=km.known?`<div class="dzk-stat-sub">incl. km: <b>${_dFmtEuro(offerte+km.monthlyCost)}</b></div>`:'';
+    const adresSub=(c.addresses&&c.addresses.length)
+      ?_urEsc(c.addresses[0])+(c.addresses.length>1?' · +'+(c.addresses.length-1)+' adressen':'')
+      :'Geen adres ingevuld';
+    const sched=(c.schedule||[]).map(s=>{
+      const dag=s.day||'Dag in overleg';
+      const freq=_DFL[s.frequency]||s.frequency||'';
+      const hrs=s.hours?_dFmtNum(Number(s.hours))+' uur per klus':'uren niet ingevuld';
+      const mult=_dCustMultiplier(c)>1?' · × '+_dCustMultiplier(c)+' adressen':'';
+      return `<div class="dzk-sched-row"><b>${_urEsc(dag)}</b><span>${_urEsc(freq)} · ${hrs}${mult}</span></div>`;
+    }).join('')||'<div class="dzk-sched-row"><span>Geen planning ingevuld</span></div>';
+    const zoek=_urEsc((c.name+' '+(c.addresses||[]).join(' ')).toLowerCase());
+    return `<div class="d-card dzk-card" data-zoek="${zoek}" style="border-left:3px solid ${c.color||'#6366F1'}">
+      <div class="dzk-head"><div><div class="dzk-name"><span class="d-dot" style="background:${c.color||'#6366F1'}"></span>${_urEsc(c.name)}</div><div class="dzk-sub">${adresSub}</div></div>
+      <button class="dzk-edit" onclick="dNav('beheer');dBEdit('customer',${c.id})">Bewerk</button></div>
+      <div class="dzk-grid">
+        <div class="dzk-stat"><div class="dzk-stat-lbl">Offerte / maand</div><div class="dzk-stat-val">${_dFmtEuro(offerte)}</div><div class="dzk-stat-sub">${vast?'vast bedrag':'berekend uit uren × tarief'}</div>${totaalInclKm}</div>
+        <div class="dzk-stat"><div class="dzk-stat-lbl">Omgerekend uurloon</div><div class="dzk-stat-val">${uurloon===null?'—':_dFmtEuro(uurloon,2)}</div><div class="dzk-stat-sub">${uurloonSub}</div></div>
+        <div class="dzk-stat"><div class="dzk-stat-lbl">Uren / maand</div><div class="dzk-stat-val">${_dFmtNum(uren)} u</div><div class="dzk-stat-sub">${_dFmtNum(_dCustVisitsPerMonth(c))} beurten per maand</div></div>
+        <div class="dzk-stat"><div class="dzk-stat-lbl">Kilometers / maand</div><div class="dzk-stat-val">${kmVal}</div><div class="dzk-stat-sub">${kmSub}</div></div>
+      </div>
+      <div class="dzk-sched"><div class="d-st" style="margin-bottom:4px">Dag &amp; uren per klus</div>${sched}</div>
+      ${c.notes?`<div class="dzk-sub" style="margin-top:10px">${_urEsc(c.notes)}</div>`:''}
+    </div>`;
+  }).join('');
+  return `<div class="d-hdr"><div><div class="d-hdr-sub">Zakelijke klanten</div><h1 class="d-hdr-title">Dashboard</h1></div><div class="d-avatar">S</div></div>
+  <div class="dzk-totals">${totals}</div>
+  <p class="dzk-note">Omgerekend uurloon = offerte per maand ÷ uren per maand. Kilometers staan apart van de offerte; bij klanten met km-gegevens zie je ook het totaal inclusief kilometers.</p>
+  <div class="dzk-tools"><input class="dzk-search" type="search" placeholder="Zoek klant of adres…" aria-label="Zoek klant of adres" oninput="dDashSearch(this.value)"><select class="dzk-sort" aria-label="Sorteer klanten" onchange="dDashSort(this.value)">${sortOpts}</select></div>
+  ${rows.length?cards:'<div class="d-card dzk-empty">Nog geen zakelijke klanten.<br>Voeg ze toe via Beheer → Klanten.</div>'}
+  <div class="d-card dzk-empty" id="dzk-geen-resultaat" style="display:none">Geen klant gevonden voor deze zoekopdracht.</div>`;
 }
 
 function _dRenderCustomers(){
@@ -11189,7 +11284,7 @@ function _dRenderBeheerForm(){
     const isNew=_dBeheerIsNew;const c=isNew?null:_DC.find(x=>x.id===_dBeheerEdit.id);
     const sel=isNew?'#6366F1':(c?.color||'#6366F1');
     const sched=_dBeheerSchedRows.map((s,i)=>_dSchedRowHtml(s,i)).join('');
-    return `<button class="d-back" onclick="dBBack()">← Terug</button><h2 style="font-size:18px;font-weight:800;margin-bottom:14px">${isNew?'Nieuwe klant':c.name+' bewerken'}</h2>${_dLbl('Naam')}<input type="text" id="df-naam" value="${isNew?'':c.name}" placeholder="Klantnaam" style="${_dFld()}">${_dLbl('Kleur')}<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:4px">${_dColorPicker(sel)}</div><input type="hidden" id="df-color" value="${sel}"><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><div>${_dLbl('Tarief (€/uur)')}<input type="number" id="df-rate" value="${isNew?35:c.rate}" min="0" step="0.5" style="${_dFld()}"></div><div>${_dLbl('Vaste omzet/mnd')}<input type="number" id="df-mrev" value="${isNew?'':(c.monthlyRevenue||'')}" placeholder="Leeg = auto" min="0" style="${_dFld()}"></div></div>${_dLbl('Planning')}<div id="d-sched-cont">${sched}</div><button onclick="dBAddSched()" style="background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:7px 12px;cursor:pointer;font-family:inherit;font-size:12px;font-weight:600;color:var(--text);margin-top:4px">+ Regel</button>${_dLbl('Adressen (één per regel)')}<textarea id="df-addrs" rows="3" placeholder="Adres 1&#10;Adres 2" style="${_dFld()};resize:vertical">${isNew?'':c.addresses.join('\n')}</textarea>${_dLbl('Notities')}<textarea id="df-notes" rows="2" style="${_dFld()};resize:vertical">${isNew?'':c.notes}</textarea><button onclick="dBSaveCust(${isNew?'null':c.id})" style="width:100%;background:var(--accent);color:#fff;border:none;border-radius:10px;padding:12px;cursor:pointer;font-family:inherit;font-size:14px;font-weight:700;margin-top:18px">Opslaan</button>${!isNew?`<button onclick="dBDel('customer',${c.id})" style="width:100%;background:none;border:1px solid var(--urgent);border-radius:10px;padding:10px;cursor:pointer;font-family:inherit;font-size:13px;font-weight:600;color:var(--urgent);margin-top:8px">Verwijderen</button>`:''}`;
+    return `<button class="d-back" onclick="dBBack()">← Terug</button><h2 style="font-size:18px;font-weight:800;margin-bottom:14px">${isNew?'Nieuwe klant':c.name+' bewerken'}</h2>${_dLbl('Naam')}<input type="text" id="df-naam" value="${isNew?'':c.name}" placeholder="Klantnaam" style="${_dFld()}">${_dLbl('Kleur')}<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:4px">${_dColorPicker(sel)}</div><input type="hidden" id="df-color" value="${sel}"><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><div>${_dLbl('Ingesteld tarief (€/uur)')}<input type="number" id="df-rate" value="${isNew?35:c.rate}" min="0" step="0.5" style="${_dFld()}"></div><div>${_dLbl('Vaste offerte/mnd (€)')}<input type="number" id="df-mrev" value="${isNew?'':(c.monthlyRevenue||'')}" placeholder="Leeg = auto" min="0" style="${_dFld()}"></div></div><div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px"><div>${_dLbl('Km per beurt')}<input type="number" id="df-km-per" value="${isNew?'':(c.kmPerVisit||'')}" placeholder="bijv. 12" min="0" step="0.1" style="${_dFld()}"></div><div>${_dLbl('Km-tarief (€/km)')}<input type="number" id="df-km-rate" value="${isNew?'':(c.kmRate||'')}" placeholder="bijv. 0,35" min="0" step="0.01" style="${_dFld()}"></div><div>${_dLbl('Vaste km-kosten/mnd')}<input type="number" id="df-km-mnd" value="${isNew?'':(c.kmMonthly||'')}" placeholder="Leeg = auto" min="0" step="0.01" style="${_dFld()}"></div></div>${_dLbl('Planning')}<div id="d-sched-cont">${sched}</div><button onclick="dBAddSched()" style="background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:7px 12px;cursor:pointer;font-family:inherit;font-size:12px;font-weight:600;color:var(--text);margin-top:4px">+ Regel</button>${_dLbl('Adressen (één per regel)')}<textarea id="df-addrs" rows="3" placeholder="Adres 1&#10;Adres 2" style="${_dFld()};resize:vertical">${isNew?'':c.addresses.join('\n')}</textarea>${_dLbl('Notities')}<textarea id="df-notes" rows="2" style="${_dFld()};resize:vertical">${isNew?'':c.notes}</textarea><button onclick="dBSaveCust(${isNew?'null':c.id})" style="width:100%;background:var(--accent);color:#fff;border:none;border-radius:10px;padding:12px;cursor:pointer;font-family:inherit;font-size:14px;font-weight:700;margin-top:18px">Opslaan</button>${!isNew?`<button onclick="dBDel('customer',${c.id})" style="width:100%;background:none;border:1px solid var(--urgent);border-radius:10px;padding:10px;cursor:pointer;font-family:inherit;font-size:13px;font-weight:600;color:var(--urgent);margin-top:8px">Verwijderen</button>`:''}`;
   }
   if(type==='employee'){
     const isNew=_dBeheerIsNew;const e=isNew?null:_DE.find(x=>x.id===_dBeheerEdit.id);
@@ -11224,8 +11319,10 @@ window.dBSaveCust=function(id){
   if(!addrs.length)addrs.push('Adres onbekend');
   const notes=(document.getElementById('df-notes').value||'').trim();
   const schedule=_dReadSched();if(!schedule.length)schedule.push({day:null,frequency:'monthly',hours:null});
-  if(id===null){_DC.push({id:Date.now()*100+Math.floor(Math.random()*100),name:naam,addresses:addrs,schedule,rate,monthlyRevenue,notes,color});}
-  else{const idx=_DC.findIndex(c=>c.id===id);if(idx>=0)_DC[idx]={..._DC[idx],name:naam,addresses:addrs,schedule,rate,monthlyRevenue,notes,color};}
+  const _kmNum=id2=>{const v=parseFloat(String(document.getElementById(id2)?.value||'').replace(',','.'));return v>0?v:null;};
+  const kmPerVisit=_kmNum('df-km-per'),kmRate=_kmNum('df-km-rate'),kmMonthly=_kmNum('df-km-mnd');
+  if(id===null){_DC.push({id:Date.now()*100+Math.floor(Math.random()*100),name:naam,addresses:addrs,schedule,rate,monthlyRevenue,kmPerVisit,kmRate,kmMonthly,notes,color});}
+  else{const idx=_DC.findIndex(c=>c.id===id);if(idx>=0)_DC[idx]={..._DC[idx],name:naam,addresses:addrs,schedule,rate,monthlyRevenue,kmPerVisit,kmRate,kmMonthly,notes,color};}
   _dSaveData();_dBeheerEdit=null;_dBeheerIsNew=false;_dRenderAll();
 };
 window.dBSaveEmp=function(id){
