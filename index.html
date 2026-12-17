@@ -1962,29 +1962,6 @@ header{
 .d-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0;display:inline-block;}
 .d-qbtn{display:flex;align-items:center;gap:10px;border-radius:12px;padding:13px 14px;cursor:pointer;font-family:inherit;font-size:13px;font-weight:600;width:100%;}
 
-/* Dashboard — zakelijke klanten */
-.dzk-tools{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
-.dzk-search{flex:1;min-width:180px;background:var(--surface);border:1px solid var(--border2);border-radius:10px;padding:10px 12px;font-family:inherit;font-size:14px;color:var(--text);outline:none;box-sizing:border-box}
-.dzk-sort{background:var(--surface);border:1px solid var(--border2);border-radius:10px;padding:10px;font-family:inherit;font-size:13px;font-weight:600;color:var(--text);outline:none}
-.dzk-totals{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:12px}
-.dzk-note{font-size:12px;line-height:1.6;color:var(--text3);margin:0 0 14px}
-.dzk-card{margin-bottom:12px}
-.dzk-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:12px}
-.dzk-name{font-size:17px;font-weight:800;letter-spacing:-0.01em;display:flex;align-items:center;gap:8px}
-.dzk-sub{font-size:12px;color:var(--text3);margin-top:3px;line-height:1.5}
-.dzk-edit{background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:6px 12px;cursor:pointer;font-family:inherit;font-size:12px;font-weight:600;color:var(--text);flex-shrink:0}
-.dzk-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
-@media(min-width:720px){.dzk-grid{grid-template-columns:repeat(4,1fr)}}
-.dzk-stat{background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:10px 12px}
-.dzk-stat-lbl{font-size:10px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:var(--text3);margin-bottom:5px}
-.dzk-stat-val{font-size:19px;font-weight:800;letter-spacing:-0.02em}
-.dzk-stat-sub{font-size:11px;color:var(--text3);margin-top:3px;line-height:1.45}
-.dzk-sched{border-top:1px solid var(--border);padding-top:10px}
-.dzk-sched-row{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:13px;padding:5px 0}
-.dzk-sched-row b{font-weight:700}
-.dzk-sched-row span{color:var(--text2)}
-.dzk-empty{text-align:center;color:var(--text3);padding:36px 16px;font-size:14px;line-height:1.6}
-
 /* ── Maand inkomsten grafiek ── */
 .dm-chart{display:flex;gap:3px;height:96px;}
 .dm-bar-col{flex:1;display:flex;flex-direction:column;align-items:center;cursor:pointer;transition:opacity 0.12s;}
@@ -4629,7 +4606,7 @@ html.pg-boot-leaving #pg-boot{animation:pg-boot-out .28s ease-out both}
 .n-modal{padding-bottom:180px}
 
 </style>
-<meta name="purgato-build" content="f1b9b71090525fbf"><style>
+<meta name="purgato-build" content="aa0d5dde33a55309"><style>
 .pg-search-suppressed{display:none!important}
 .pg-search-panel{margin:0 0 22px;color:var(--text);min-width:0}
 .pg-search-hint,.pg-search-footnote{font-size:12px;line-height:1.65;color:var(--text2);text-align:center;padding:12px 16px}
@@ -4664,6 +4641,82 @@ html.pg-boot-leaving #pg-boot{animation:pg-boot-out .28s ease-out both}
 .ur-zoek-in::-webkit-search-cancel-button{display:none}
 .ur-zoek-in:focus-visible,.pg-search-filters select:focus-visible{outline-offset:-2px!important}
 @media(max-width:400px){.pg-search-row,.pg-search-job-head{padding:14px 12px}.pg-search-row{gap:8px}.pg-search-hours{font-size:14px}.pg-search-filters{gap:8px}.pg-search-row-main>span{font-size:11px}}
+
+.pgJobs{max-width:820px;margin:auto;text-align:center;overflow-wrap:anywhere;font-variant-numeric:tabular-nums;padding-bottom:38px}
+.pgJobs *{min-width:0;box-sizing:border-box}
+.pgJobs h1{font-size:clamp(29px,6vw,43px);letter-spacing:-.045em;line-height:1.1;margin:14px auto 20px}
+.pgJobs h2{font-size:19px;letter-spacing:-.025em;margin:8px 0}
+.pgJobs p,.pgJobs small,.pgJobs label{font-size:13px;color:var(--text2);line-height:1.5;display:block;margin:8px 0}
+.pgJobs button,.pgJobs input,.pgJobs select{font:inherit;font-size:14px;font-weight:600;min-height:44px;background:var(--surface2);color:var(--text);border:1px solid var(--border);border-radius:14px;padding:9px;text-align:center;max-width:100%}
+.pgJobs input,.pgJobs select{width:100%;font-size:16px;margin-top:4px}
+.pgJobs button{cursor:pointer}
+.pgJobs button[aria-pressed=true],.pgJobs .pjSave{background:var(--accent);color:var(--pg-inverse)}
+.pgJobs .pjGrid,.pgJobs .pjNav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-items:end;margin:10px 0}
+.pgJobs .pjNav{grid-template-columns:46px 1fr 46px;align-items:center}
+.pgJobs .pjHero{background:#104531;color:#fff;padding:22px 12px;border-radius:26px;margin:14px 0}
+.pgJobs .pjHero small{color:#d3e6d9;margin:3px 0}
+.pgJobs .pjHero strong{font-size:clamp(26px,6vw,38px);letter-spacing:-.04em}
+.pgJobs .pjHero b{font-size:18px}
+.pgJobs summary{list-style:none;cursor:pointer}
+.pgJobs summary::-webkit-details-marker{display:none}
+.pgJobs summary:after{content:'Details bekijken  ＋';display:block;color:var(--accent);font-weight:650;font-size:13px;margin:12px auto 0}
+.pgJobs details[open]>summary:after{content:'Inklappen  −'}
+.pgJobs details{margin:12px 0}
+.pgJobs .pjLine{display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:left;border-bottom:1px solid var(--border);padding:10px 0;font-size:14px}
+.pgJobs .pjLine b{text-align:right}
+.pgJobs .pjBox{background:var(--surface2);border-radius:18px;padding:12px;margin:14px 0}
+.pgJobs .pjBox b{font-size:17px}
+.pgJobs .pjMinus{color:var(--red,#c05242)}
+.pgJobs form{margin-top:16px}
+.pgJobs .pjGrid label{margin:0}
+.pgJobs .pjLoc{text-align:left;margin-top:14px}
+.pgJobs .pjLoc small{margin-top:2px}
+dialog.pgJobs{position:fixed;inset:0;width:min(94vw,560px);max-height:90dvh;padding:20px;border:0;border-radius:26px;background:var(--surface);color:var(--text);overscroll-behavior:contain}
+dialog.pgJobs::backdrop{background:#031c16a8}
+.pgJobs .pjActions{position:sticky;bottom:-20px;background:var(--surface);padding:10px 0;margin:0}
+.pgJobs .pjHero .pjMinus{color:#ffcec3}
+.pgJobs .pjSave{padding-inline:20px}
+.pgJobs .pjTop{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap}
+.pgJobs h3{margin:20px 0 8px;font-size:16px}
+.pgJobs button:disabled{opacity:.55}
+.pgJobs .pjBar{height:5px;border-radius:6px;background:var(--border);overflow:hidden;margin:12px 0}
+.pgJobs .pjBar i{display:block;height:100%;background:var(--accent)}
+.pgJobs [hidden]{display:none!important}
+
+.pgJobs .pjBox h3{margin:4px 0 10px;font-size:20px}
+.pgJobs .pjBox strong,.pgJobs summary strong{font-size:21px;color:var(--accent)}
+.pgJobs fieldset{margin:16px 0;padding:12px;border:1px solid var(--border2);border-radius:18px}
+.pgJobs legend{color:var(--accent);font-weight:700;padding:0 10px}
+.pgJobs .pjRemove{margin-top:10px;color:var(--text2)}
+.pgJobs fieldset:only-child .pjRemove{display:none}
+.pgJobs .pjHint{font-size:12px;line-height:1.55}
+.pgJobs .pjBox .pjLine b{font-size:14px}
+.pgJobs .pjLine span{flex:1}
+.pgJobs .pjLine b{max-width:52%}
+.pgJobs .pjActions{padding-bottom:max(10px,env(safe-area-inset-bottom))}
+@media(max-width:380px){dialog.pgJobs{padding:12px}.pgJobs .pjActions{bottom:-12px}.pgJobs fieldset{padding:9px}.pgJobs .pjBox{padding:10px}}
+/* Dashboard — zakelijke klanten */
+.dzk-tools{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.dzk-search{flex:1;min-width:180px;background:var(--surface);border:1px solid var(--border2);border-radius:10px;padding:10px 12px;font-family:inherit;font-size:14px;color:var(--text);outline:none;box-sizing:border-box}
+.dzk-sort{background:var(--surface);border:1px solid var(--border2);border-radius:10px;padding:10px;font-family:inherit;font-size:13px;font-weight:600;color:var(--text);outline:none}
+.dzk-totals{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:12px}
+.dzk-note{font-size:12px;line-height:1.6;color:var(--text3);margin:0 0 14px}
+.dzk-card{margin-bottom:12px}
+.dzk-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:12px}
+.dzk-name{font-size:17px;font-weight:800;letter-spacing:-0.01em;display:flex;align-items:center;gap:8px}
+.dzk-sub{font-size:12px;color:var(--text3);margin-top:3px;line-height:1.5}
+.dzk-edit{background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:6px 12px;cursor:pointer;font-family:inherit;font-size:12px;font-weight:600;color:var(--text);flex-shrink:0}
+.dzk-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+@media(min-width:720px){.dzk-grid{grid-template-columns:repeat(4,1fr)}}
+.dzk-stat{background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:10px 12px}
+.dzk-stat-lbl{font-size:10px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:var(--text3);margin-bottom:5px}
+.dzk-stat-val{font-size:19px;font-weight:800;letter-spacing:-0.02em}
+.dzk-stat-sub{font-size:11px;color:var(--text3);margin-top:3px;line-height:1.45}
+.dzk-sched{border-top:1px solid var(--border);padding-top:10px}
+.dzk-sched-row{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:13px;padding:5px 0}
+.dzk-sched-row b{font-weight:700}
+.dzk-sched-row span{color:var(--text2)}
+.dzk-empty{text-align:center;color:var(--text3);padding:36px 16px;font-size:14px;line-height:1.6}
 
 </style></head>
 <body>
@@ -10961,6 +11014,7 @@ function _dISOWeek(date){
   return 1+Math.round(((d-w1)/86400000-3+((w1.getDay()+6)%7))/7);
 }
 function _dCalcRev(c){
+  if(c.quote)return c.quote.state==="draft"?0:_urRound2(pj.calc(c.quote).gross);
   if(c.monthlyRevenue)return c.monthlyRevenue;
   let t=0;
   c.schedule.forEach(s=>{const h=s.hours||0;if(s.frequency==="weekly")t+=h*4.33;else if(s.frequency==="biweekly")t+=h*2.17;else t+=h;});
@@ -10968,6 +11022,7 @@ function _dCalcRev(c){
   return Math.round(t*m*(c.rate||35));
 }
 function _dCalcHrs(c){
+  if(c.quote)return c.quote.state==="draft"?0:_urRound2(pj.calc(c.quote).hours);
   let t=0;
   c.schedule.forEach(s=>{const h=s.hours||0;if(s.frequency==="weekly")t+=h*4.33;else if(s.frequency==="biweekly")t+=h*2.17;else t+=h;});
   const m=c.id===4?27:c.id===3?4:1;
@@ -11005,9 +11060,9 @@ window.dDashSearch=function(q){
 };
 window.dDashSort=function(v){_dDashSort=v;_dRenderAll();};
 
-function _dRenderDashboard(){
+function _dRenderBusinessDashboard(){
   const rows=_DC.map(c=>{
-    const offerte=_dCalcRev(c), uren=_dCustMonthlyHours(c), km=_dCustKm(c);
+    const offerte=_dCalcRev({...c,quote:null}), uren=_dCustMonthlyHours(c), km=_dCustKm(c);
     return {c,offerte,uren,km,uurloon:uren>0?offerte/uren:null};
   });
   const totOfferte=rows.reduce((t,r)=>t+r.offerte,0);
@@ -11071,9 +11126,223 @@ function _dRenderDashboard(){
   <div class="d-card dzk-empty" id="dzk-geen-resultaat" style="display:none">Geen klant gevonden voor deze zoekopdracht.</div>`;
 }
 
+// Offertes blijven bij de dashboardklant. Bedragen exclusief btw, zonder urenregistratie.
+const pj = window.pj = (()=>{
+  const money=n=>n==null?'—':n.toLocaleString('nl-NL',{style:'currency',currency:'EUR'});
+  const fmt=n=>n.toLocaleString('nl-NL',{maximumFractionDigits:2});
+  const frequencies={week:['per week',52/12],two:['per 2 weken',26/12],four:['per 4 weken',13/12],eight:['per 8 weken',6.5/12],month:['per maand',1],quarter:['per kwartaal',1/3],year:['per jaar',1/12]};
+  const prices={hour:'Per uur',visit:'Per bezoek',month:'Vast per maand',four:'Vast per 4 weken'};
+  const places=q=>q.locations||[q];
+  const cents=n=>Math.round(n*100+1e-8)/100;
+  const single=q=>{
+    const weeks=q.weeks??52;
+    const visits=q.count*frequencies[q.period][1]*(weeks/52),hours=visits*q.hours;
+    const raw=q.price*(q.mode==='hour'?hours:q.mode==='visit'?visits:q.mode==='four'?13/12:1);
+    const adjustment=q.adjustment||0,work=q.weeks==null?raw:cents(cents(raw)+adjustment),glass=q.glass||0;
+    const km=visits*q.km,billed=visits*(q.billKm??q.km),travel=q.weeks==null?billed*q.kmRate:cents(q.fixedKm??(billed*q.kmRate));
+    const gross=q.weeks==null?work+travel:cents(work+travel+glass),car=km*q.car,other=q.other*visits;
+    const time=hours+visits*q.minutes/60,own=gross-car-other;
+    const paid=visits*(q.paid??q.hours),wages=q.cost==null?null:paid*q.cost;
+    return {visits,hours,time,paid,work,glass,km,billed,travel,gross,car,other,own,wages,
+      margin:wages==null?null:own-wages,ownRate:own/time,staffRate:wages==null?null:(own-wages)/paid,rate:gross/hours};
+  };
+  const calc=q=>{
+    const parts=places(q).map(single);
+    const r={};
+    for(const k of ['visits','hours','time','paid','work','glass','km','billed','travel','gross','car','other','own','wages','margin'])
+      r[k]=parts.some(x=>x[k]==null)?null:parts.reduce((sum,x)=>sum+x[k],0);
+    if(q.locations||q.weeks!=null)r.gross=cents(r.gross);r.rate=r.gross/r.hours;r.ownRate=r.own/r.time;r.staffRate=r.margin==null?null:r.margin/r.paid;
+    return r;
+  };
+  const val=n=>'<b class="'+(n<0?'pjMinus':'')+'">'+money(n)+'</b>';
+  const line=(label,value)=>'<div class="pjLine"><span>'+label+'</span><b>'+value+'</b></div>';
+  const pair=(a,x,b,y)=>'<div class="pjGrid"><div><small>'+a+'</small>'+val(x)+'</div><div><small>'+b+'</small>'+val(y)+'</div></div>';
+  const totals=r=>pair('Omzet per jaar',r.gross*12,'Omzet per werkuur',r.rate)+
+    line('Werkuren per maand',fmt(r.hours)+' u')+line('Schoonmaak',money(r.work))+line('Glasbewassing',money(r.glass))+
+    line('Kilometervergoeding',money(r.travel))+line('Totaal per maand',money(r.gross))+
+    (r.car||r.other||r.time!==r.hours?line('Eigen opbrengst per uur na kosten en reistijd',money(r.ownRate)):'')+
+    (r.margin==null?'':pair('Marge personeel per uur',r.staffRate,'Marge per maand',r.margin));
+  const locationInfo=(q,i)=>{
+    const r=single(q);
+    return `<section class="pjBox"><small>LOCATIE ${i+1}</small><h3>${_urEsc(q.location||'Hoofdlocatie')}</h3>
+      <strong>${money(r.gross)} per maand</strong>
+      <p>${fmt(q.count)}× ${frequencies[q.period][0]} · ${fmt(q.hours)} u per bezoek · ${q.weeks??52} werkweken</p>
+      ${line(prices[q.mode],money(q.price))}
+      ${q.period==='week'?line('Werkuren per week',fmt(q.count*q.hours)+' u'):''}
+      ${q.adjustment?line('Correctie in schoonmaakprijs',money(q.adjustment)):''}
+      ${totals(r)}
+      ${q.km||q.billKm?line('Gereden / berekende km',fmt(r.km)+' / '+fmt(r.billed)):''}
+      ${q.fixedKm==null&&q.kmRate?line('Vergoeding per km',money(q.kmRate)):''}
+      ${r.car||r.other?line('Auto- en overige kosten',money(r.car+r.other)):''}
+      ${r.wages==null?'':line('Betaalde uren',fmt(r.paid))+line('Personeelskosten',money(r.wages))}
+      ${q.note?'<p>'+_urEsc(q.note)+'</p>':''}</section>`;
+  };
+  let sort='gross',filter='';
+  const editButton=(id,label)=>'<button type="button" onclick="pj.edit('+_urEsc(JSON.stringify(id))+')">'+label+'</button>';
+  function render(){
+    const rows=_DC.filter(c=>c.quote).map(c=>({c,r:calc(c.quote)}));
+    rows.sort((a,b)=>sort==='name'?a.c.name.localeCompare(b.c.name,'nl'):(b.r[sort]??-Infinity)-(a.r[sort]??-Infinity));
+    const active=rows.filter(x=>x.c.quote.state!=='draft');
+    const sum=k=>active.reduce((s,x)=>s+x.r[k],0);
+    const cards=rows.map(({c,r})=>{
+      const q=c.quote,items=places(q);
+      return `<details class="d-card" data-pj><summary><h2>${_urEsc(c.name)}</h2>
+      <small>${q.state==='draft'?'Voorstel · niet meegeteld · ':''}${items.length} locatie${items.length===1?'':'s'} · ${fmt(r.hours)} uur per maand</small>
+      <strong>${money(r.gross)} per maand</strong>
+      ${pair('Omzet per jaar',r.gross*12,'Omzet per werkuur',r.rate)}
+      </summary><div class="pjTop">${editButton(c.id,'Locaties bewerken')}</div>
+      ${items.map(locationInfo).join('')}<h3>Totaal klant</h3>${totals(r)}</details>`;
+    }).join('');
+    const other=_DC.filter(c=>!c.quote);
+    return `<section class="pgJobs"><small>OFFERTEOVERZICHT</small><h1>Wat levert elke klant op?</h1>
+    <div class="pjHero"><small>Gemiddelde maandomzet · ${active.length} actieve offerte${active.length===1?'':'s'}</small><strong>${money(sum('gross'))}</strong>
+    ${pair('Omzet per jaar',sum('gross')*12,'Omzet per werkuur',sum('hours')?sum('gross')/sum('hours'):null)}
+    ${pair('Glas per maand',sum('glass'),'Km per maand (€)',sum('travel'))}
+    <small>${fmt(sum('hours'))} werkuren per maand</small></div>
+    <div class="pjTop"><button class="pjSave" onclick="pj.edit(null)">+ Nieuwe offerte</button>
+    <button onclick="this.nextElementSibling.click()">Offerte importeren</button><input type="file" hidden accept=".json,application/json" onchange="pj.loadFile(this)"></div>
+    <p>Maandgemiddelden excl. btw. Omzet per werkuur is inclusief glasbewassing en kilometervergoeding, vóór kosten.</p>
+    ${rows.length?`<div class="pjGrid"><input type="search" aria-label="Zoek klant" placeholder="Zoek klant" value="${_urEsc(filter)}" oninput="pj.search(this.value)">
+    <select aria-label="Sorteren" onchange="pj.order(this.value)">${options({gross:'Maandomzet',rate:'Omzet per uur',ownRate:'Zelf per uur',staffRate:'Marge per uur',margin:'Marge per maand',name:'Klant A–Z'},sort)}</select></div>${cards}<p id="pjNone" hidden>Geen passende offerte gevonden.</p>`:'<p>Maak een offerte aan of vul de afspraken van een bestaande klant in.</p>'}
+    ${other.length?`<details class="d-card"><summary><h2>Klanten zonder offerte (${other.length})</h2><small>Nog niet meegeteld</small></summary>${other.map(c=>line(_urEsc(c.name),editButton(c.id,'Invullen'))).join('')}</details>`:''}
+    <div class="pjGrid">${Object.entries({customers:'Klanten',planning:'Planning',maintenance:'Onderhoud',analytics:'Analyse'}).map(([k,v])=>`<button onclick="dNav('${k}')">${v}</button>`).join('')}</div></section>`;
+  }
+  function search(s){
+    filter=s;
+    let visible=0;
+    document.querySelectorAll('[data-pj]').forEach(el=>{
+      el.hidden=!el.querySelector('h2').textContent.toLowerCase().includes(s.trim().toLowerCase());
+      if(!el.hidden)visible++;
+    });
+    const empty=document.getElementById('pjNone');if(empty)empty.hidden=!!visible;
+  }
+  function options(list,v){return Object.entries(list).map(([key,label])=>`<option value="${key}" ${key===v?'selected':''}>${label}</option>`).join('');}
+  let base=null;
+  const numeric=['price','hours','count','weeks','minutes','km','billKm','kmRate','fixedKm','glass','adjustment','car','other','paid','cost'];
+  function normalize(raw){
+    const q={location:String(raw.location||'').trim()||'Hoofdlocatie',note:String(raw.note||''),mode:raw.mode,period:raw.period};
+    if(typeof q.mode!=='string'||typeof q.period!=='string'||!Object.hasOwn(prices,q.mode)||!Object.hasOwn(frequencies,q.period)||q.location.length>160||q.note.length>400)return null;
+    for(const k of numeric){
+      const s=String(raw[k]??'').trim();
+      if(!s&&['paid','cost','billKm','fixedKm'].includes(k)){q[k]=null;continue;}
+      if(s&&!/^-?(?:\d+(?:[.,]\d*)?|[.,]\d+)$/.test(s))return null;
+      q[k]=Number(s.replace(',','.'));
+      if(Math.abs(q[k])>1e8||(k!=='adjustment'&&q[k]<0))return null;
+    }
+    if(!q.price||!q.hours||!q.count||q.paid===0||q.weeks<1||q.weeks>53||q.fixedKm!=null&&q.kmRate>0)return null;
+    return single(q).work>=0?q:null;
+  }
+  function block(q,i){
+    const input=(key,label,placeholder='0')=>`<label>${label}<input name="${key}" inputmode="${key==='adjustment'?'text':'decimal'}" placeholder="${placeholder}" value="${q[key]==null?'':_urEsc(String(q[key]).replace('.',','))}"></label>`;
+    return `<fieldset><legend>Locatie ${i+1}</legend>
+    <label>Naam van de locatie<input name="location" maxlength="160" required value="${_urEsc(q.location||(!i?'Hoofdlocatie':''))}" placeholder="Bijv. Kantoor"></label>
+    <div class="pjGrid"><label>Prijsafspraak<select name="mode">${options(prices,q.mode)}</select></label>${input('price','Bedrag (€)')}
+    ${input('count','Bezoeken')}<label>Periode<select name="period">${options(Object.fromEntries(Object.entries(frequencies).map(([k,v])=>[k,v[0]])),q.period)}</select></label>
+    ${input('hours','Uren per bezoek','bijv. 1,5')}${input('weeks','Werkweken per jaar')}</div>
+    <p class="pjHint">Werkweken bepalen de uren en bezoeken naar rato van 52 weken. Vaste prijzen per maand of vier weken blijven gelijk.</p>
+    <h3>Extra per maand</h3>
+    <div class="pjGrid">${input('glass','Glasbewassing (€)')}${input('fixedKm','Km-vergoeding (€)','Vast bedrag')}</div>
+    ${input('adjustment','Correctie op schoonmaak per maand (€)','bijv. -0,67')}
+    <small>Vul alleen toeslagen in die nog niet in de prijs zitten. Kies een vaste km-vergoeding of een tarief per kilometer.</small>
+    <details ${q.km||q.kmRate||q.cost!=null||q.other||q.minutes?'open':''}><summary>Ritten, kosten en personeel</summary>
+    <div class="pjGrid">${input('km','Km retour per bezoek')}${input('billKm','Berekende km','Alle gereden km')}
+    ${input('kmRate','Vergoeding €/km')}${input('car','Autokosten €/km')}${input('minutes','Reistijd retour (min)')}${input('other','Overig per bezoek (€)')}
+    ${input('cost','Kostprijs €/uur','Incl. lasten')}${input('paid','Betaalde uren per bezoek','Gelijk aan werkuren')}</div></details>
+    <label>Toelichting<input name="note" maxlength="400" value="${_urEsc(q.note)}"></label>
+    <div class="pjSubtotal"></div><button class="pjRemove" type="button" onclick="pj.remove(this)">Locatie verwijderen</button></fieldset>`;
+  }
+  function edit(id,imported=null){
+    base=_DC.find(c=>c.id===id)||null;
+    const q=imported||base?.quote||{mode:base?.monthlyRevenue?'month':'hour',price:base?.monthlyRevenue||base?.rate,count:1,period:'week'};
+    const dialog=document.createElement('dialog');dialog.className='pgJobs';dialog.id='pjDialog';dialog.setAttribute('aria-label','Offerte');
+    dialog.innerHTML=`<form onsubmit="event.preventDefault();pjSaveQuote()" oninput="pj.preview()">
+    <h2>${base?_urEsc(base.name):imported?'Offerte controleren':'Nieuwe offerte'}</h2>
+    ${base?'':'<label>Klantnaam<input name="customer" maxlength="160" required value="'+_urEsc(imported?.name||'')+'"></label>'}
+    <label>Status<select name="state">${options({active:'Actief · meetellen',draft:'Voorstel · niet meetellen'},q.state||'active')}</select></label>
+    <div id="pjPlaces">${places(q).map((v,i)=>block({...v,weeks:v.weeks??52},i)).join('')}</div>
+    <button type="button" onclick="pj.add()">+ Locatie toevoegen</button>
+    <div id="pjPreview" aria-live="polite"></div><p role="alert"></p>
+    <div class="pjGrid pjActions"><button type="button" onclick="this.closest('dialog').close()">Annuleren</button><button type="submit" class="pjSave">Opslaan</button></div></form>`;
+    document.body.append(dialog);dialog.onclose=()=>dialog.remove();dialog.showModal();preview();
+  }
+  function add(){
+    const root=document.getElementById('pjPlaces');
+    root.insertAdjacentHTML('beforeend',block({period:'week',mode:'hour',count:1,weeks:52},root.children.length));
+    root.lastElementChild.querySelector('input').focus();preview();
+  }
+  function remove(button){
+    const field=button.closest('fieldset'),root=field.parentElement;
+    if(root.children.length<2||!confirm('Deze locatie uit de offerte halen? De wijziging wordt pas na opslaan definitief.'))return;
+    field.remove();[...root.children].forEach((el,i)=>el.querySelector('legend').textContent='Locatie '+(i+1));preview();
+  }
+  function read(form){
+    const locations=[...form.querySelectorAll('fieldset')].map(field=>{
+      const raw=Object.fromEntries([...field.querySelectorAll('[name]')].map(x=>[x.name,x.value]));
+      const q=raw.location.trim()?normalize(raw):null;
+      field.querySelector('.pjSubtotal').innerHTML=q?line('Omzet per maand',money(single(q).gross)):'<small>Controleer naam, prijs, bezoeken, uren en werkweken (1–53). Kies één km-vergoeding.</small>';
+      return q;
+    });
+    return locations.length&&locations.every(Boolean)?{state:form.elements.state.value,locations}:null;
+  }
+  function preview(){
+    const f=document.querySelector('#pjDialog form'),q=read(f);
+    f.querySelector('[role=alert]').textContent='';
+    f.querySelector('#pjPreview').innerHTML=q?'<h3>Totaal klant per maand · '+money(calc(q).gross)+'</h3>'+totals(calc(q)):'';
+  }
+  const customerKey=s=>s.toLowerCase().replace(/[^a-z0-9]/g,'').replace(/bv$/,'');
+  async function loadFile(input){
+    const file=input.files[0];if(!file)return;
+    try{
+      if(file.size>900000)throw Error();
+      const raw=JSON.parse(await file.text());
+      if(raw.format!=='purgato-offerte-1'||typeof raw.name!=='string'||!raw.name.trim()||raw.name.length>160||/[<>"]/.test(raw.name)||!Array.isArray(raw.locations)||!raw.locations.length)throw Error();
+      const locations=raw.locations.map(normalize);
+      if(!locations.every(Boolean))throw Error();
+      const matches=_DC.filter(c=>customerKey(c.name)===customerKey(raw.name));
+      if(matches.length>1||matches[0]?.quote)return alert('Deze klant heeft al een offerte of komt meermaals voor. Controleer de bestaande klant. Er is niets gewijzigd.');
+      edit(matches[0]?.id??null,{name:raw.name.trim(),state:raw.state==='active'?'active':'draft',locations});
+    }catch{alert('Dit is geen geldige Purgato-offerte. Controleer het bestand.');}
+    finally{input.value='';}
+  }
+  async function save(){
+    const f=document.querySelector('#pjDialog form'),quote=read(f),button=f.querySelector('.pjSave');
+    const name=base?.name||f.elements.customer?.value.trim(),current=base;
+    const fail=s=>f.querySelector('[role=alert]').textContent=s;
+    if(!name||(!current&&/[<>"]/.test(name)))return fail('Controleer de klantnaam. Gebruik geen <, > of dubbele aanhalingstekens.');
+    if(!quote)return fail('Controleer de bedragen, bezoeken en uren. Betaalde uren moeten groter zijn dan nul.');
+    const id=current?.id??Date.now()*100+Math.floor(Math.random()*100);
+    button.disabled=true;
+    const modal=f.closest('dialog');modal.oncancel=e=>e.preventDefault();
+    f.querySelectorAll('button,input,select').forEach(x=>x.disabled=true);
+    try{
+      await runTransaction(db,async tx=>{
+        const snap=await tx.get(_dDashDoc),d=snap.exists()?snap.data():{customers:[],employees:_DE,tasks:_DM,status:_dMStatus,maanden:_dMonthData};
+        const customers=[...(d.customers||[])],idx=customers.findIndex(c=>c.id===id);
+        if(current){
+          if(idx<0||!_pgHistoryEqual(customers[idx],current))throw Error('conflict');
+          customers[idx]={...customers[idx],quote};
+        }else{
+          if(idx>=0||customers.some(c=>customerKey(c.name)===customerKey(name)))throw Error('duplicate');
+          customers.push({id,name,quote,color:'#245b46',schedule:[],addresses:[],notes:'',rate:quote.locations[0].mode==='hour'?quote.locations[0].price:0,monthlyRevenue:null});
+        }
+        tx.set(_dDashDoc,{...d,customers,updatedAt:Date.now()});
+      });
+      f.closest('dialog').close();filter='';_dRenderAll();showToast('Offerte opgeslagen');
+    }catch(e){button.disabled=false;modal.oncancel=null;f.querySelectorAll('button,input,select').forEach(x=>x.disabled=false);fail(e.message==='conflict'?'Deze klant is intussen gewijzigd. Open de offerte opnieuw.':e.message==='duplicate'?'Deze klant bestaat al. Vul de offerte bij die klant in.':'Opslaan mislukt. Controleer je verbinding en probeer opnieuw.');}
+  }
+  return {calc,render,edit,preview,save,search,add,remove,loadFile,order(v){sort=v;_dRenderAll();}};
+})();
+window.pjSaveQuote=pj.save;
+
+let _pjBusiness=false;
+window.pjView=business=>{_pjBusiness=business;_dRenderAll();};
+function _dRenderDashboard(){
+  const tabs=`<div class="pgJobs"><div class="pjGrid"><button aria-pressed="${!_pjBusiness}" onclick="pjView(false)">Offertes per locatie</button><button aria-pressed="${_pjBusiness}" onclick="pjView(true)">Klantplanning</button></div></div>`;
+  return tabs+(_pjBusiness?'<p class="pg-dashboard-note">Deze cijfers komen uit Beheer en de planning. De locatieoffertes staan apart.</p>'+_dRenderBusinessDashboard():pj.render());
+}
 function _dRenderCustomers(){
   if(_dCustSel!==null){const c=_DC.find(x=>x.id===_dCustSel);if(c)return _dRenderCustDetail(c);}
-  const rows=_DC.map(c=>{const rev=_dCalcRev(c);const hrs=_dCalcHrs(c);return `<div class="d-card d-cust-row" onclick="dSelCust(${c.id})" style="border-left:3px solid ${c.color};padding:13px 14px"><div class="d-cust-top"><div><div class="d-cust-name">${c.name}</div><div class="d-cust-badges">${_dBadge(_DFL[c.schedule[0]?.frequency],c.color)} ${_dBadge(c.addresses.length+' adr.','#475569')}</div></div><div style="text-align:right"><div style="font-size:18px;font-weight:800;color:${c.color}">€${rev.toLocaleString('nl')}</div><div style="font-size:11px;color:var(--text3);margin-top:2px">${hrs}u/mnd</div></div></div></div>`;}).join('');
+  const rows=_DC.map(c=>{const rev=_dCalcRev(c);const hrs=_dCalcHrs(c);return `<div class="d-card d-cust-row" onclick="dSelCust(${c.id})" style="border-left:3px solid ${c.color};padding:13px 14px"><div class="d-cust-top"><div><div class="d-cust-name">${c.name}</div><div class="d-cust-badges">${_dBadge(_DFL[c.schedule[0]?.frequency]||'Geen planning',c.color)} ${_dBadge(c.addresses.length+' adr.','#475569')}</div></div><div style="text-align:right"><div style="font-size:18px;font-weight:800;color:${c.color}">€${rev.toLocaleString('nl')}</div><div style="font-size:11px;color:var(--text3);margin-top:2px">${hrs}u/mnd</div></div></div></div>`;}).join('');
   return `<div class="d-hdr"><h1 class="d-hdr-title" style="margin:0">Klanten</h1></div><div style="display:flex;flex-direction:column;gap:8px">${rows}</div>`;
 }
 function _dRenderCustDetail(c){
@@ -11356,7 +11625,7 @@ function _dUpdateNav(){
 function _dRenderAll(){
   const el=document.getElementById('extra-list');if(!el)return;
   switch(_dPage){
-    case'dashboard':el.innerHTML=_dRenderDashboard();break;
+    case'dashboard':el.innerHTML=_dRenderDashboard();if(!_pjBusiness)pj.search(el.querySelector('input[type=search]')?.value||'');break;
     case'customers':el.innerHTML=_dRenderCustomers();break;
     case'planning':el.innerHTML=_dRenderPlanning();break;
     case'employees':el.innerHTML=_dRenderEmployees();break;
@@ -12055,7 +12324,7 @@ const _pgHistoryActions={
   klusToevoegenOk:'klus toevoegen',klusVerwijderen:'klus verwijderen',klusNaamWijzig:'klusnaam wijzigen',klusPrijsType:'tariefsoort wijzigen',klusPrijsUur:'uurtarief wijzigen',klusPrijsMaand:'maandtarief wijzigen',klusSubOk:'locatie toevoegen',klusSubVerwijderen:'locatie verwijderen',
   urpToevoegenOk:'medewerker toevoegen',urpVerwijderen:'medewerker en uren verwijderen',urpNaamWijzig:'medewerker hernoemen',urPtType:'dienstverband wijzigen',urPtLoon:'uurloon wijzigen',urPtOverrideIn:'afwijkend tarief wijzigen',urPtOverrideWis:'afwijkend tarief wissen',
   nSave:'notitie opslaan',nDelete:'notitie verwijderen',nTogglePin:'notitie vastzetten',nPickColor:'notitiekleur wijzigen',
-  dBSaveCust:'dashboardklant opslaan',dBSaveEmp:'dashboardmedewerker opslaan',dBSaveTask:'onderhoudstaak opslaan',dBDel:'dashboardgegevens verwijderen',dToggle:'taakstatus wijzigen',dMaandOpslaan:'maandbedragen wijzigen',
+  pjSaveQuote:'offerte opslaan',dBSaveCust:'dashboardklant opslaan',dBSaveEmp:'dashboardmedewerker opslaan',dBSaveTask:'onderhoudstaak opslaan',dBDel:'dashboardgegevens verwijderen',dToggle:'taakstatus wijzigen',dMaandOpslaan:'maandbedragen wijzigen',
   dPickColor:'kleur wijzigen',dSetRole:'rol wijzigen',dBAddSched:'planningsregel toevoegen',dBRemSched:'planningsregel verwijderen',wcSetMode:'rekenwijze wijzigen'
 };
 for(const [name,label] of Object.entries(_pgHistoryActions)){
