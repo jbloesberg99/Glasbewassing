@@ -4606,7 +4606,7 @@ html.pg-boot-leaving #pg-boot{animation:pg-boot-out .28s ease-out both}
 .n-modal{padding-bottom:180px}
 
 </style>
-<meta name="purgato-build" content="e9b1ad895ccc1166"><style>
+<meta name="purgato-build" content="e20d6f56d7dcd8b7"><style>
 .pg-search-suppressed{display:none!important}
 .pg-search-panel{margin:0 0 22px;color:var(--text);min-width:0}
 .pg-search-hint,.pg-search-footnote{font-size:12px;line-height:1.65;color:var(--text2);text-align:center;padding:12px 16px}
@@ -11145,7 +11145,7 @@ const pj = window.pj = (()=>{
         const customers=[...(d.customers||[])],idx=customers.findIndex(c=>c.id===id);
         if(current){
           if(idx<0||!_pgHistoryEqual(customers[idx],current))throw Error('conflict');
-          customers[idx]={...customers[idx],quote};
+          customers[idx]={...customers[idx],quote};delete customers[idx].plan2027;
         }else{
           const same=customers.filter(c=>customerKey(c.name)===customerKey(name));
           if(idx>=0||same.length>1||same[0]?.quote)throw Error('duplicate');
@@ -11161,13 +11161,296 @@ const pj = window.pj = (()=>{
 })();
 window.pjSaveQuote=pj.save;
 
+const dash27=(()=>{
+ const locked={"Hertenkamp": "uhzR81DphG2HwvBRIkKrtScNcjC8BAmigfV4J1MOpSk=", "Praktijk Klaver": "eo7aPR7XDwIqDs6qGECKXPyh1HXsnV9OfEufw0fWNnE=", "Germains Seed": "YRwiu1nNiPWhSLazd67xpgvvkA6CRrJ9oJ7Q29DCeGKLpd4="};
+ const ident=s=>String(s).toLowerCase().replace(/[^a-z0-9]/g,'').replace(/bv$/,'');
+ let root,scope,jobs=[],idx=null,draft,query='',order='name',notice='',dirty=false,base=null,busy=false,legacy=false,secret=null;
+ const $=s=>scope.querySelector(s);
+ const css="\n*{box-sizing:border-box}:host{display:block;--paper:#fff;--line:#dce6df;--muted:#50695f;--soft:#edf4ee;--ink:#123b2b;--green:#11533a;background:#f4f6f2;color:var(--ink);font:16px/1.5 system-ui;margin:0;font-variant-numeric:tabular-nums}main{max-width:880px;padding:24px 16px 76px;margin:auto}header{text-align:center;background:linear-gradient(125deg,#0a392a,#15593c);border-radius:26px;padding:28px 14px;color:#fff}h1,h2,h3,p{margin:6px 0;text-align:center;overflow-wrap:anywhere}h1{font-size:clamp(34px,6vw,48px);letter-spacing:-.05em}h2{font-size:30px;letter-spacing:-.04em}small,p,footer{font-size:14px;color:var(--muted)}header small,header p{color:#d9ede1}header small{letter-spacing:.18em;font-weight:650}button,input,select,textarea{font:inherit;color:inherit;background:var(--paper);border:1px solid var(--line);border-radius:13px;text-align:center;padding:11px;max-width:100%;min-width:0}button{cursor:pointer;min-height:44px;font-weight:625;transition:background .16s}button:hover{background:var(--soft)}button.primary{color:white;background:var(--green)}button.primary:hover{background:#176947}button:disabled{opacity:.5;cursor:default}input,select,textarea{width:100%;margin-top:5px}textarea{text-align:left;resize:vertical}label{display:block;text-align:center;font-size:14px;color:var(--muted);min-width:0}label :is(input,textarea,select){color:var(--ink);font-size:16px}nav,.actions{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:16px 0}nav input{flex:1 1 200px;margin:0}nav select{width:auto;margin:0}article,.panel{background:var(--paper);border-radius:20px;border:1px solid var(--line);margin:14px 0;padding:20px;text-align:center}.table{border-radius:19px;overflow:hidden;border:1px solid var(--line);background:var(--paper)}.row{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr) minmax(0,1fr) 12px;gap:12px;align-items:center;text-align:left;width:100%;padding:17px 18px;border:0;border-bottom:1px solid var(--line);border-radius:0;overflow-wrap:anywhere}.row:last-child{border:0}.row span:nth-child(2),.row span:nth-child(3){text-align:right}.row small{display:block;font-weight:400;font-size:13px}.row i{font:24px/1 system-ui;text-align:right}.head{font-size:13px;color:var(--muted);padding-block:11px;background:var(--soft)}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:16px 0}.box,.stats{padding:14px;background:var(--soft);border-radius:16px;overflow-wrap:anywhere}.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;text-align:center;margin:14px 0}.stats strong{font-size:clamp(19px,4vw,27px);display:block;letter-spacing:-.04em}.line{display:flex;justify-content:space-between;text-align:left;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}.line b{text-align:right}details{margin-top:14px;border-top:1px solid var(--line);padding-top:14px}summary{cursor:pointer;font-weight:650;text-align:center;padding:7px}.sticky{position:sticky;bottom:0;background:var(--paper);padding:10px;border:1px solid var(--line);border-radius:17px;box-shadow:0 6px 28px #123b2b12;z-index:2}footer{text-align:center;padding-top:16px}#msg{white-space:pre-line;font-weight:600}.err{color:#a53622}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #68b295} [hidden]{display:none!important}\n@media(max-width:550px){main{padding:12px 9px 48px}.row{font-size:14px;gap:6px;padding:14px 9px;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr) minmax(0,.92fr) 9px}.row small,.head{font-size:12px}.row i{font-size:18px}article,.panel{padding:14px 10px}.grid{gap:10px;align-items:end}nav input{flex-basis:100%}nav select{flex:1}.sticky button{flex:1;padding:10px 6px;font-size:14px}.stats{padding:12px 6px}.line{font-size:14px}select{padding-inline:4px}}\n:host-context([data-theme=\"dark\"]){color-scheme:dark;background:#0a1a14;--paper:#142a21;--ink:#edf8f1;--muted:#bfd2c7;--line:#345043;--soft:#203e30;--green:#176848}:host-context([data-theme=\"dark\"]) .err{color:#ffbcad}\n@media print{button:not(.row),nav,footer,details{display:none!important}}\nmain{padding-top:8px}main header{padding:18px 12px}.row{text-align:left}.sticky{bottom:env(safe-area-inset-bottom,0px)}.amount{font-size:28px;display:block;margin-top:8px}#accessCode{font-size:26px;letter-spacing:.08em}#proposal{width:auto}button{touch-action:manipulation}";
+ const vaultDB=()=>new Promise((yes,no)=>{
+ const req=indexedDB.open('purgato-klustoegang-v1',1);
+ req.onupgradeneeded=()=>req.result.createObjectStore('keys');
+ req.onerror=()=>no(req.error);req.onsuccess=()=>yes(req.result);
+ });
+ async function device(action,value){
+ const db=await vaultDB();
+ try{return await new Promise((ok,fail)=>{
+ const tx=db.transaction('keys',action==='get'?'readonly':'readwrite'),st=tx.objectStore('keys');
+ const req=action==='put'?st.put(value,'access'):st[action]('access');
+ tx.oncomplete=()=>ok(req.result);tx.onabort=()=>fail(tx.error)
+ })}finally{db.close()}
+ }
+ const bytes=s=>Uint8Array.from(atob(s),x=>x.charCodeAt(0));
+ async function decode(key,name){
+ const b=bytes(locked[name]);return new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12),additionalData:new TextEncoder().encode(name)},key,b.slice(12)))
+ }
+ const ready=(async()=>{
+ try{
+ const raw=new URLSearchParams(location.hash.slice(1)).get('pg-open');
+ if(raw){
+ history.replaceState(history.state,'',location.pathname+location.search);
+ const key=await crypto.subtle.importKey('raw',bytes(raw),'AES-GCM',false,['decrypt']);
+ await decode(key,Object.keys(locked)[0]);secret=key;
+ await device('put',key).catch(()=>{});
+ }else secret=await device('get');
+ }catch{}
+ })();
+ async function wireAccess(name){
+ const target=$('#accessCode');if(!target)return;
+ await ready;
+ if(!secret)return;
+ try{const value=await decode(secret,name);if(!target.isConnected)return;target.textContent=value;target.parentElement.hidden=false}catch{}
+ }
+const copy=o=>JSON.parse(JSON.stringify(o)),escapeHTML=s=>String(s??'').replace(/[<>&"']/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;',"'":'&#39;'}[c]));
+const money=x=>x==null?'—':Number(x).toLocaleString('nl-NL',{style:'currency',currency:'EUR'}),fmt=x=>Number(x).toLocaleString('nl-NL',{maximumFractionDigits:2}),round=x=>Math.round(x*100+1e-8)/100;
+const part=(name,price,hours,extra={})=>({name,mode:'month',price,hours,period:'week',weeks:52,count:1,km:0,per:0,travel:'km',fixed:0,glass:0,other:0,adjust:0,kind:'work',...extra});
+const hour={mode:'hour'},variable={mode:'hour',period:'month'};
+const job=(name,note,parts,tag='')=>({name,note,parts,tag,checked:false});
+function defaults(){return [
+job('Albert Heijn Enkhuizen','Alleen zakelijke glasbewassing.',[part('Enkhuizen',400,10,{period:'month',kind:'glass'})],'Glasbewassing'),
+job('DBZ Beheer','Wisselende maanduren voor vakantiewoningen. Kilometervergoeding nog onbekend.',[part('Vakantiewoningen',37,'',variable)],'Variabel'),
+job('De Hoofdzaak','Maandag. Offerte 10 inclusief materialen. Glas en kilometers niet apart vermeld.',[part('Enkhuizen',299,2)]),
+job('Germains Seed','Offerte 83. Buitenglas en kozijnen € 125 per keer, antispinnen € 275 per keer. Beide apart op aanvraag. Woensdag is meestal rustig voor glas. Middelen inbegrepen, sanitaire verbruiksartikelen apart. Geen schoonmaak op officiële feestdagen. Licht in het grote lab handmatig uitzetten. Doekjes en handdoeken op verzoek meenemen voor de was.',[part('Kantoor',540,3)]),
+job('Hertenkamp','Offerte 64. Buitenramen circa elke twee maanden inbegrepen. Novemberfactuur was € 898. Geen kilometervergoeding.',[part('Theetuin',896,2,{count:3})],'Incl. glas'),
+job('Novusoft B.V.','Offerte 76. Buitenramen elke vier maanden inbegrepen. Geen aparte glasprijs of kilometervergoeding aangenomen. Bij feestdagen verschuift het bezoek. Gevelreiniging apart op nacalculatie.',[part('Enkhuizen',346,2)],'Incl. glas'),
+job('Praktijk Klaver','Offerte 89. Retourafstand per bezoek. Twee wc-hangers van € 5 per maand zijn een interne aanname onder overige posten.',[part('Hoorn',681.50,3.5,{km:32,per:.25,other:10})]),
+job('Second House','Wisselende uren. Vul per locatie de uren en factureerbare kilometers van dezelfde maand in. Tel gedeelde ritten één keer mee.',[part('Locatie 1',35,'',{...variable,km:'',per:.25})],'Variabel'),
+job('Stainless Products','Offerte 71. De uren zijn voorlopig. Buitenramen elke 6 weken en binnen jaarlijks inbegrepen. Extra binnenbewassing op afroep. Geen kilometervergoeding.',[part('Kantoor',525,3)],'Uren voorlopig'),
+job('Tolpoort','Week 45 t/m 22 winter, week 23 t/m 44 zomer. Facturatie per vier weken vóór feestdagcorrecties. Glas op aanvraag apart. Beide periodes hebben een eigen tariefveld.',[part('Winter',35,13,{...hour,weeks:30}),part('Zomer',35,14,{...hour,weeks:22})],'Seizoenen'),
+job('Vast-PS','Uren en factureerbare kilometers per maand. Combineer ritten zonder kilometers dubbel te tellen.',[part('Alle locaties',35,'',{...variable,km:'',per:.25})],'Variabel'),
+job('Zwart Infracare','Het kantoor omvat buitenramen om de zes weken. Slootdorp heeft € 0,67 correctie volgens de offerteberekening.',[part('Kantoor',37.5,3,{...hour,weeks:47,travel:'fixed',fixed:20,glass:60}),part('Woning Wervershoof',40,2.5,{...hour,weeks:50,travel:'fixed',fixed:30}),part('Woning Slootdorp',40,3.25,{...hour,weeks:50,travel:'fixed',fixed:90,adjust:-.67})],'3 locaties')
+]}
+function compute(p){
+ const times=+p.count*(p.period==='week'?p.weeks/12:1),hours=p.hours*times,km=round(p.travel==='km'?p.km*p.per*times:+p.fixed),other=+p.other,glass=p.kind==='glass'?0:+p.glass;
+ const base=round(p.mode==='month'?p.price-km-other-glass:round(hours*p.price)+(+p.adjust));
+ const total=round(base+km+glass+other),rate=p.mode==='hour'?+p.price:hours?base/hours:null;
+ return {times,hours,km,other,glass,base,total,rate}
+}
+function valid(p){
+ if(!p.name.trim())return 'Geef de locatie of periode een naam.';
+ for(const k of ['price','hours','count',...(p.period==='week'?['weeks']:[]),...(p.travel==='km'?['km','per']:['fixed']),'other',...(p.kind==='glass'?[]:['glass']),...(p.mode==='hour'?['adjust']:[])]){
+ const x=String(p[k]);if(!/^-?\d{1,7}(\.\d{1,2})?$/.test(x)||(+x<0&&k!=='adjust'))return 'Controleer de invoer. Vul 0 in als er geen vergoeding is.';
+ }
+ if(+p.price<=0||+p.count<=0||+p.hours<=0||p.period==='week'&&(+p.weeks<1||+p.weeks>53))return 'Controleer het tarief, de uren en het aantal bezoeken of weken.';
+ const r=compute(p);if(r.base<=0||r.total>1e8)return 'Controleer de maandprijs en de inbegrepen bedragen.';
+ return ''
+}
+function incomplete(p){return p.mode==='hour'&&(p.hours===''||p.travel==='km'&&p.km==='')}
+function canSave(p){
+ if(!incomplete(p))return !valid(p);
+ return !valid({...p,hours:p.hours===''?1:p.hours,km:p.km===''?0:p.km})
+}
+function summary(j){
+ const parts=j.parts.map(compute),sum=k=>parts.reduce((s,p)=>s+p[k],0),bad=j.parts.some(p=>valid(p)),hourly=j.parts.every(p=>p.mode==='hour'&&+p.price===+j.parts[0].price);
+ return {total:bad?null:round(sum('total')),hours:sum('hours'),rate:hourly?+j.parts[0].price:bad?null:sum('base')/sum('hours'),km:sum('km')}
+}
+function concept(j){
+ return {format:'purgato-offerte-1',state:'draft',name:j.name,locations:j.parts.map(p=>{
+ const r=compute(p),glassOnly=p.kind==='glass',byHour=p.mode==='hour'&&!glassOnly;
+ const price=glassOnly?r.base:byHour?+p.price:r.base;
+ const adjustment=round(r.other+(glassOnly?-price:byHour?+p.adjust:0));
+ return {location:p.name,mode:byHour?'hour':'month',price,count:+p.count,hours:+p.hours,period:p.period,weeks:p.period==='week'?+p.weeks:52,glass:glassOnly?r.base:r.glass,adjustment,...(p.travel==='fixed'?{fixedKm:r.km}:{km:+p.km,billKm:+p.km,kmRate:+p.per}),note:'Privéberekening 2027. '+(glassOnly?'Alleen glas. Correctie compenseert de basisprijs. ':'')+(r.other?'Overige posten in correctie '+money(r.other)+'. ':'')+'Tarief per uur '+money(r.rate)+'.'}
+ })}
+}
+const button=(id,label,cls='')=>'<button id="'+id+'" class="'+cls+'">'+label+'</button>';
+function download(name,content,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([content],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)}
+function home(){
+ jobs=collect(_DC);
+ dirty=false;draft=null;idx=null;
+ root.innerHTML='<header><small>DASHBOARD</small><h1>Klussen 2027</h1><p id="count"></p><strong class="amount" id="gross"></strong><p id="caption"></p></header><nav><input id="find" type="search" placeholder="Zoek een klant" aria-label="Zoek een klant"><select id="sort" aria-label="Sorteren"><option value="name">Naam A–Z</option><option value="total">Maandbedrag</option><option value="rate">Uurtarief</option><option value="open">Nog controleren</option></select>'+button('add','+ Nieuwe klus','primary')+'</nav><p id="msg" role="status"></p><div class="table"><div class="row head"><span>Klant</span><span>Per maand</span><span>Per uur</span><span></span></div><div id="rows"></div></div><footer>Bedragen excl. btw en vóór kosten. Het uurtarief is exclusief apart ingevulde posten. Bij een pakket zonder aparte glasprijs telt glas mee in het tarief. Tik op een klus om de afspraken te wijzigen. Een open rondje betekent dat je het tarief voor 2027 nog moet controleren.<div class="actions">'+button('copy','Uitgebreide offertes en import')+'</div>De uitgebreide weergave bevat opgeslagen offertes met ingevulde uren.</footer>';
+ $('#msg').textContent=notice;notice='';$('#find').value=query;$('#sort').value=order;
+ $('#find').oninput=e=>{query=e.target.value;rows()};$('#sort').onchange=e=>{order=e.target.value;rows()};$('#copy').onclick=legacyView;$('#add').onclick=()=>initialize(-1);
+ const active=jobs.filter(j=>!j.proposal).map(summary).filter(r=>r.total!=null);
+ $('#gross').textContent=money(active.reduce((sum,r)=>sum+r.total,0));
+ $('#caption').textContent='Per maand · '+active.length+' klussen met ingevulde bedragen';
+ rows()
+}
+function rows(){
+ const items=jobs.map((j,i)=>({j,i,...summary(j)})).filter(a=>a.j.name.toLowerCase().includes(query.trim().toLowerCase()));
+ items.sort((a,b)=>order==='name'?a.j.name.localeCompare(b.j.name,'nl'):order==='open'?+a.j.checked- +b.j.checked:(b[order]??-1)-(a[order]??-1));
+ $('#count').textContent=jobs.length+' klanten · '+jobs.filter(j=>j.checked).length+' tarieven gecontroleerd';
+ $('#rows').innerHTML=items.map(({j,i,total,rate})=>'<button class="row" data-i="'+i+'"><span>'+(j.checked?'✓ ':'○ ')+escapeHTML(j.name)+'<small>'+escapeHTML(j.proposal?'Voorstel':j.tag||j.parts[0].name)+'</small></span><span>'+(total==null?'Variabel':money(total))+'</span><span>'+money(rate)+'</span><i>›</i></button>').join('')||'<p>Geen passende klant gevonden.</p>';
+ $('#rows').querySelectorAll('button').forEach(b=>b.onclick=()=>initialize(+b.dataset.i))
+}
+const field=(p,k,l)=>'<label>'+l+'<input data-k="'+k+'" '+(k==='name'?'maxlength="160"':'inputmode="decimal"')+' value="'+escapeHTML(k==='name'?p[k]:String(p[k]).replace('.',','))+'"></label>';
+const select=(p,k,l,opts)=>'<label>'+l+'<select data-k="'+k+'">'+Object.entries(opts).map(([v,n])=>'<option value="'+v+'" '+(p[k]===v?'selected':'')+'>'+n+'</option>').join('')+'</select></label>';
+const grid=(...s)=>'<div class="grid">'+s.join('')+'</div>';
+const line=(a,b)=>'<div class="line"><span>'+a+'</span><b>'+b+'</b></div>';
+function drawPart(p,i){
+ const f=(k,l)=>field(p,k,l),s=(k,l,opts)=>select(p,k,l,opts),weekly=p.period==='week',monthly=p.mode==='month';
+ return '<article data-p="'+i+'"><h3>'+escapeHTML(p.name)+'</h3>'+
+ grid(f('name','Locatie of periode'),s('kind','Werkzaamheden',{work:'Schoonmaak',glass:'Alleen glas'}))+
+ grid(s('mode','Vast bedrag',{month:'Maandprijs',hour:'Uurtarief'}),f('price',monthly?'Maandprijs incl. posten (€)':'Uurtarief (€)'))+
+ '<p>'+(monthly?'De app trekt de posten hieronder van de maandprijs af.':'De app telt de posten hieronder bij het werk op.')+'</p>'+
+ grid(s('period','Uren per',{week:'Week',month:'Maand'}),f('hours',+p.count===1?(weekly?'Uren per week':'Uren per maand'):'Uren per bezoek'))+
+ grid(f('count',weekly?'Bezoeken per week':'Bezoeken per maand',),weekly?f('weeks','Werkweken per jaar'):'')+
+ s('travel','Kilometervergoeding',{km:'Per kilometer',fixed:'Vast per maand'})+
+ (p.travel==='km'?grid(f('km',+p.count===1?(weekly?'Km per week':'Km per maand'):'Km per bezoek'),f('per','Bedrag per km (€)')):f('fixed','Kilometervergoeding per maand (€)'))+
+ grid(p.kind==='work'?f('glass','Glas per maand (€)'):'',f('other','Overige posten per maand (€)'),monthly?'':f('adjust','Maandcorrectie (€)'))+
+ '<div class="box" id="calc'+i+'"></div>'+(draft.parts.length>1?button('remove'+i,'Regel verwijderen'):'')+'</article>'
+}
+function draw(){
+ $('#parts').innerHTML=draft.parts.map(drawPart).join('');
+ $('#parts').querySelectorAll('article').forEach((a,i)=>{
+ const p=draft.parts[i];
+ a.querySelectorAll('[data-k]').forEach(x=>{
+ const k=x.dataset.k;
+ if(x.tagName==='SELECT')x.onchange=()=>{
+ const was=compute(p),old=valid(p);
+ if(k==='mode')p.price=old?'':x.value==='month'?was.total:round(was.base/was.hours);
+ if(k==='mode')p.adjust=0;
+ if(k==='travel'&&x.value==='fixed'&&!old)p.fixed=was.km;
+ if(k==='kind'&&x.value==='glass')p.glass=0;
+ p[k]=x.value;changed();draw()
+ };
+ else x.oninput=()=>{
+ p[k]=k==='name'?x.value:x.value.trim().replace(',','.');
+ if(k==='name')a.querySelector('h3').textContent=x.value;
+ if(k==='count'){
+ const suffix=p.period==='week'?'week':'maand';
+ for(const key of ['hours','km']){const el=a.querySelector('[data-k="'+key+'"]');if(el)el.parentNode.firstChild.nodeValue=(key==='hours'?'Uren':'Km')+' per '+(+p.count===1?suffix:'bezoek')}
+ }
+ changed();preview()
+ }
+ });
+ if($('#remove'+i))$('#remove'+i).onclick=()=>{if(confirm('Deze regel uit de klus halen?')){draft.parts.splice(i,1);changed();draw()}}
+ });preview()
+}
+function changed(){dirty=true;$('#checked').checked=false;draft.checked=false}
+function preview(){
+ let invalid=false;
+ draft.parts.forEach((p,i)=>{
+ const e=valid(p),el=$('#calc'+i);
+ if(e){el.textContent=incomplete(p)&&canSave(p)?'Je kunt het uurtarief al bewaren. Vul de uren en kilometers in voor de maandprijs.':e;invalid=true;return}
+ const r=compute(p),weekly=p.period==='week',t=p.kind==='glass'?'Glasbewassing':'Schoonmaak';
+ el.innerHTML=line('Uren per maand',fmt(r.hours))+
+ (p.travel==='km'?line(money(+p.per)+' × '+fmt(+p.km)+' km × '+fmt(+p.count)+(weekly?' × '+fmt(+p.weeks)+' ÷ 12':''),money(r.km)):line('Kilometervergoeding',money(r.km)))+
+ (r.glass?line('Glas per maand',money(r.glass)):'')+(r.other?line('Overige posten',money(r.other)):'')+
+ line(t+' per maand',money(r.base))+line(t+' per uur',money(r.rate))+line('Totaal per maand',money(r.total))+
+ (draft.tag==='Seizoenen'&&weekly?line('Per week · per 4 weken',money(p.hours*p.count*r.rate)+' · '+money(4*p.hours*p.count*r.rate)):'')
+ });
+ const r=summary(draft);
+ $('#total').innerHTML=invalid?'<p>Vul alle regels in om het totaal te zien.</p>':'<div class="stats"><div>Maandbedrag<strong>'+money(r.total)+'</strong></div><div>Per werkuur<strong>'+money(r.rate)+'</strong></div></div><p>'+fmt(r.hours)+' uur per maand · '+money(r.km)+' kilometervergoeding</p>'+(draft.tag==='Variabel'?'':'<p>'+money(draft.tag==='Seizoenen'&&draft.parts.every(p=>p.mode==='hour'&&p.period==='week'&&!+p.other&&!+p.glass&&!+p.adjust&&!compute(p).km)?draft.parts.reduce((sum,p)=>sum+p.price*p.hours*p.count*p.weeks,0):r.total*12)+' per jaar</p>');
+ $('#export').disabled=invalid||!draft.name.trim();
+ $('#save').disabled=!draft.parts.every(canSave)||!draft.name.trim();
+}
+function edit(i){
+ idx=i;draft=i<0?job('','',[part('Hoofdlocatie','',1)]):copy(jobs[i]);dirty=false;
+ const key=locked[draft.name];
+ root.innerHTML='<div class="actions">'+button('back','‹ Alle klussen')+'</div><h2>'+escapeHTML(draft.name||'Nieuwe klus')+'</h2><p>Tarief 2027 · excl. btw</p><div class="panel"><label>Klantnaam<input '+(i>=0?'readonly':'')+' id="name"  maxlength="160" value="'+escapeHTML(draft.name)+'"></label><div id="total" aria-live="polite"></div></div><div id="parts"></div><div class="actions">'+button('more','+ Locatie of periode')+'</div><div class="panel"><label>Gedeelde notities · geen codes invullen<textarea rows="4" id="note">'+escapeHTML(draft.note)+'</textarea></label>'+
+ (typeof key==='string'?'<div class="box" hidden>Toegangscode<strong id="accessCode" style="display:block"></strong></div>':'')+
+ '<label><input id="proposal" type="checkbox" '+(draft.proposal?'checked':'')+'> Voorstel · niet meetellen</label>'+
+ '<label style="margin-top:16px"><input style="width:auto" id="checked" type="checkbox" '+(draft.checked?'checked':'')+'> Tarief voor 2027 gecontroleerd</label></div><p id="warning" class="err" role="alert"></p><div class="actions sticky">'+button('cancel','Annuleren')+button('save','Opslaan','primary')+'</div><div class="actions">'+button('export','Download offerteconcept')+'</div><p>Een concept bevat de ingevulde bedragen, zonder privénotities of toegangscodes. Opslaan werkt het gedeelde dashboard bij.</p>';
+ $('#name').oninput=e=>{draft.name=e.target.value;dirty=true;preview()};
+ $('#note').oninput=e=>{draft.note=e.target.value;dirty=true};
+ $('#checked').onchange=e=>{draft.checked=e.target.checked;dirty=true};
+ $('#more').onclick=()=>{let p=draft.parts[0];draft.parts.push(part('Locatie '+(draft.parts.length+1),p.mode==='hour'?p.price:'','',{mode:p.mode,period:p.period,per:p.per,kind:p.kind}));changed();draw();$('#parts article:last-child input').focus()};
+ $('#back').onclick=$('#cancel').onclick=()=>{if(!dirty||confirm('Niet-opgeslagen wijzigingen weggooien?')){home();window.scrollTo(0,0)}};
+ $('#save').onclick=()=>window.pg27Save();
+ $('#export').onclick=()=>{if(!check()||draft.parts.some(p=>valid(p)))return;download('Purgato-concept-'+draft.name.replace(/[^a-zA-Z0-9-]/g,'-')+'.json',JSON.stringify(concept(draft),null,2),'application/json')};
+ wireAccess(draft.name);
+ $('#proposal').onchange=e=>{draft.proposal=e.target.checked;dirty=true};
+ draw();window.scrollTo(0,0)
+}
+function check(){
+ let error='';
+ if(!draft.name.trim()||/[<>"]/.test(draft.name))error='Controleer de klantnaam.';
+ else if(jobs.some((j,i)=>i!==idx&&j.name.trim().toLowerCase()===draft.name.trim().toLowerCase()))error='Deze klant bestaat al. Kies een andere naam.';
+ else if(!draft.parts.every(canSave))error='Controleer de velden per locatie.';
+ $('#warning').textContent=error;return !error
+}
+function fromQuote(c,seed){
+ const q=c.quote;
+ if(!q)return seed;
+ try{
+ const r=pj.calc(q),items=q.locations||[q];
+ if(!Number.isFinite(r.gross)||!Number.isFinite(r.hours))return null;
+ const parts=items.map((v,i)=>{
+ const sub=pj.calc({locations:[v]});
+ const simple=['month','hour'].includes(v.mode)&&['week','month'].includes(v.period)&&v.paid==null&&v.cost==null&&!v.minutes&&!v.car&&!v.other&&(v.billKm==null||v.billKm===v.km);
+ const glassOnly=sub.work===0&&sub.glass>0;
+ if(!simple&&!glassOnly)throw Error();
+ return part(v.location||'Locatie '+(i+1),v.mode==='hour'?v.price:sub.gross,v.hours,{mode:glassOnly?'month':v.mode,period:v.period,count:v.count,weeks:v.weeks||52,km:v.km||0,per:v.kmRate||0,travel:v.fixedKm!=null?'fixed':'km',fixed:v.fixedKm||0,glass:glassOnly?0:v.glass||0,adjust:v.mode==='hour'?v.adjustment||0:0,kind:glassOnly?'glass':'work'})
+ });
+ return job(c.name,items.map(x=>x.note).filter(Boolean).join('\n')||seed?.note||'',parts,seed?.tag||'')
+ }catch{return null}
+}
+function validPlan(a){
+ return a&&typeof a.name==='string'&&typeof a.note==='string'&&Array.isArray(a.parts)&&a.parts.length&&a.parts.every(p=>typeof p?.name==='string'&&['month','hour'].includes(p.mode)&&['km','fixed'].includes(p.travel)&&['week','month'].includes(p.period)&&['work','glass'].includes(p.kind)&&canSave(p))
+}
+function collect(list){
+ const map=new Map(defaults().map(j=>[ident(j.name),j]));
+ for(const c of list){
+ if(typeof c?.name!=='string')continue;
+ const k=ident(c.name),seed=map.get(k);
+ if(!c.quote&&!c.plan2027)continue;
+ const plan=validPlan(c.plan2027)?c.plan2027:fromQuote(c,seed);
+ if(plan)map.set(k,{...plan,name:c.name,proposal:c.quote?.state==='draft'||!!plan.proposal});
+ else if(c.quote){
+ try{const r=pj.calc(c.quote);map.set(k,{...job(c.name,'',[part('Offerte',r.gross,r.hours,{period:'month'})],'Uitgebreide offerte'),advanced:true,proposal:c.quote.state==='draft'})}catch{}
+ }
+ }
+ return [...map.values()]
+}
+function legacyView(){legacy=true;scope=null;root=null;_dRenderAll()}
+function mount(el){
+ if(legacy||_dError||!_dReady)return false;
+ if(root?.isConnected&&draft)return true;
+ const host=document.createElement('div');host.id='pg27app';el.replaceChildren(host);
+ scope=host.attachShadow({mode:'closed'});scope.innerHTML='<style>'+css+'</style><main></main>';root=$('main');
+ home();return true
+}
+function start(){if(!draft)legacy=false}
+function current(j){return _DC.find(c=>ident(c.name)===ident(j.name)&&c.quote)||_DC.find(c=>ident(c.name)===ident(j.name))||null}
+function initialize(i){
+ if(busy)return;
+ base=i<0?null:copy(current(jobs[i]));
+ if(i>=0&&jobs[i].advanced){pj.edit(base.id);return}
+ edit(i);
+}
+async function save(){
+ if(busy||!draft||!check())return;
+ const rec=copy(draft),old=base;
+ rec.name=rec.name.trim();
+ if(!ident(rec.name)||jobs.some((j,i)=>idx!==i&&ident(j.name)===ident(rec.name))){$('#warning').textContent='Controleer de klantnaam. Deze naam is al in gebruik of ongeldig.';return}
+ if(idx<0&&rec.parts[0].period==='month'&&rec.parts[0].mode==='hour')rec.tag='Variabel';
+ const id=old?.id??Date.now()*100+Math.floor(Math.random()*100);
+ const buttons=root.querySelectorAll('button,input,textarea,select');
+ busy=true;buttons.forEach(b=>b.disabled=true);
+ try{
+ await runTransaction(db,async tx=>{
+ const snap=await tx.get(_dDashDoc),d=snap.exists()?snap.data():{customers:[]};
+ const customers=[...(d.customers||[])],at=customers.findIndex(c=>c.id===id);
+ if(old?(at<0||!_pgHistoryEqual(customers[at],old)):at>=0)throw Error('conflict');
+ if(customers.some((c,i)=>i!==at&&ident(c.name)===ident(rec.name)))throw Error('conflict');
+ const next=old?{...old}:{id,name:rec.name,color:'#245b46',schedule:[],addresses:[],notes:'',rate:0,monthlyRevenue:null};
+ next.plan2027=rec;
+ if(rec.parts.every(p=>!valid(p))){
+ const q=concept(rec);
+ next.quote={state:rec.proposal?'draft':'active',locations:q.locations.map(x=>({minutes:0,km:0,billKm:null,kmRate:0,fixedKm:null,car:0,other:0,paid:null,cost:null,...x}))}
+ }else delete next.quote;
+ if(old)customers[at]=next;else customers.push(next);
+ tx.set(_dDashDoc,{...d,customers,updatedAt:Date.now()})
+ });
+ busy=false;query='';notice='Opgeslagen · '+rec.name;home();window.scrollTo(0,0)
+ }catch(e){
+ busy=false;buttons.forEach(b=>b.disabled=false);preview();$('#warning').textContent=e.message==='conflict'?'Deze klant is intussen gewijzigd of bestaat al. Open de klant opnieuw.':'Opslaan mislukt. Controleer je verbinding en probeer opnieuw.'
+ }
+}
+window.pg27Save=save;
+window.addEventListener('beforeunload',event=>{if(dirty){event.preventDefault();event.returnValue=''}});
+return {mount,start,back(){legacy=false;_dRenderAll()},collect}
+})();
+
+window.pg27Back=()=>dash27.back();
 function _dRenderDashboard(){
   if(_dError)return '<div class="pgJobs"><p>Offertes konden niet worden geladen.</p><button onclick="startExtraModule()">Opnieuw proberen</button></div>';
   if(!_dReady)return '<div class="pgJobs" role="status">Offertes laden…</div>';
-  return pj.render();
+  return '<div class="pgJobs"><button onclick="pg27Back()">‹ Alle klussen</button></div>'+pj.render();
 }
 function _dRenderAll(){
   const el=document.getElementById('extra-list');if(!el)return;
+  if(dash27.mount(el))return;
   const opened=new Set([...el.querySelectorAll('[data-pj][open] h2')].map(h=>h.textContent));
   el.innerHTML=_dRenderDashboard();
   el.querySelectorAll('[data-pj]').forEach(card=>{if(opened.has(card.querySelector('h2').textContent))card.open=true;});
@@ -11182,7 +11465,7 @@ function _dStartDashListener(){
     _dReady=true;_dRenderAll();
   },()=>{_dError=true;_dReady=false;_dRenderAll();});
 }
-window.startExtraModule=function(){_dStartDashListener();_dRenderAll();};
+window.startExtraModule=function(){dash27.start();_dStartDashListener();_dRenderAll();};
 
 // ════════════════════════════════
 // NOTITIES MODULE
@@ -11845,7 +12128,7 @@ const _pgHistoryActions={
   klusToevoegenOk:'klus toevoegen',klusVerwijderen:'klus verwijderen',klusNaamWijzig:'klusnaam wijzigen',klusPrijsType:'tariefsoort wijzigen',klusPrijsUur:'uurtarief wijzigen',klusPrijsMaand:'maandtarief wijzigen',klusSubOk:'locatie toevoegen',klusSubVerwijderen:'locatie verwijderen',
   urpToevoegenOk:'medewerker toevoegen',urpVerwijderen:'medewerker en uren verwijderen',urpNaamWijzig:'medewerker hernoemen',urPtType:'dienstverband wijzigen',urPtLoon:'uurloon wijzigen',urPtOverrideIn:'afwijkend tarief wijzigen',urPtOverrideWis:'afwijkend tarief wissen',
   nSave:'notitie opslaan',nDelete:'notitie verwijderen',nTogglePin:'notitie vastzetten',nPickColor:'notitiekleur wijzigen',
-  pjSaveQuote:'offerte opslaan',wcSetMode:'rekenwijze wijzigen'
+  pg27Save:'klus opslaan',pjSaveQuote:'offerte opslaan',wcSetMode:'rekenwijze wijzigen'
 };
 for(const [name,label] of Object.entries(_pgHistoryActions)){
   const fn=window[name];if(typeof fn!=='function')continue;
